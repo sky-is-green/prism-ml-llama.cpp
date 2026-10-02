@@ -1,6 +1,8 @@
-# Ember — AMD MoE expert residency on the prism engine (2026-09-28)
+# Slot cache - AMD MoE expert residency on the prism engine (2026-09-28)
 
-**Project codename: Ember.** Our own implementation of hot-expert residency for
+> Engine lane of hive_cascade; formerly tracked as project Ember.
+
+**Engine lane (formerly project Ember).** Our own implementation of hot-expert residency for
 MoE serving on consumer AMD: host-placed expert banks get a GPU slot band, decode
 routes through the slots with an LRU ensure + on-demand H2D fetch, and the graph is
 otherwise unchanged. Inspired by FlashML FreeToken's published design (LRU expert
