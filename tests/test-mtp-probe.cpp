@@ -28,6 +28,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <string>
+#include <thread>
 #include <vector>
 
 static void fail(const std::string & msg) {
@@ -74,6 +75,8 @@ int main(int argc, char ** argv) {
     llama_context_params cparams = llama_context_default_params();
     cparams.n_ctx      = seq + 8;
     cparams.n_batch    = seq + 8;
+    cparams.n_threads       = std::max(1u, std::thread::hardware_concurrency());
+    cparams.n_threads_batch = cparams.n_threads;
     cparams.n_ubatch   = seq + 8;
     cparams.n_seq_max  = 1;
     cparams.no_perf    = true;
